@@ -1,6 +1,6 @@
 // ============================================================
 // L01 — Dart พื้นฐาน (ITE-439 สัปดาห์ที่ 1)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: วีรภัทร อนุโรจน์  รหัสนักศึกษา: 2413110962
 // ============================================================
 //
 // วิธีทำ
@@ -44,8 +44,9 @@ void main() {
 // ใบ้: ตัวเลขทศนิยมใช้ double, ตัดทศนิยมใช้ .toStringAsFixed(2)
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
-  // TODO: เขียนโค้ดตรงนี้
-  return '';
+  final heightSquared = height * height;   // 1. height squared
+  final result = weight / heightSquared;   // 2. weight ÷ (height × height)
+  return result.toStringAsFixed(2);
 }
 
 // ------------------------------------------------------------
@@ -59,18 +60,18 @@ String bmi(double weight, double height) {
 //      เช่น list.reduce((a, b) => a > b ? a : b)
 // ------------------------------------------------------------
 String average(List<int> numbers) {
-  // TODO
-  return '';
+  final total = numbers.fold(0, (sum, n) => sum + n);  
+  final avg = total / numbers.length;                  
+  return avg.toStringAsFixed(2);                       
+  
 }
 
 int highest(List<int> numbers) {
-  // TODO
-  return 0;
+  return numbers.reduce((a, b) => a > b ? a : b);
 }
 
 int lowest(List<int> numbers) {
-  // TODO
-  return 0;
+  return numbers.reduce((a, b) => a < b ? a : b);
 }
 
 // ------------------------------------------------------------
@@ -91,8 +92,10 @@ const List<Map<String, dynamic>> students = [
 ];
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
-  // TODO
-  return [];
+  return list
+      .where((s) => (s['score'] as int) >= 80)   
+      .map((s) => s['name'] as String)           
+      .toList();                          
 }
 
 // ------------------------------------------------------------
